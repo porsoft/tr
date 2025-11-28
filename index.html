@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Porsoft - Eskişehir'de web sitesi, bot geliştirme ve reklam yönetimi çözümleri sunan profesyonel yazılım şirketi.">
+    <meta name="keywords" content="yazılım, web geliştirme, bot geliştirme, reklam yönetimi, Eskişehir, chatbot">
+    <meta property="og:title" content="Porsoft - Eskişehir'in Geleceğini Kodluyoruz">
+    <meta property="og:description" content="Web sitesi, bot geliştirme ve reklam yönetimi çözümleri.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://porsoft.com.tr">
+    <title>Porsoft - Eskişehir'in Geleceğini Kodluyoruz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<style>
+    /* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0B0F1A;
+    --bg-darker: #05070F;
+    --neon-purple: #8B5CF6;
+    --neon-blue: #3B82F6;
+    --neon-cyan: #06B6D4;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0AEC0;
+    --text-muted: #718096;
+    --border-glow: rgba(139, 92, 246, 0.3);
+    --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.5);
+    --shadow-glow-blue: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Starfield Canvas */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(11, 15, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-glow);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.hexagon-logo {
+    width: 50px;
+    height: 50px;
+    animation: hexRotate 10s linear infinite;
+}
+
+.hexagon-logo.small {
+    width: 40px;
+    height: 40px;
+}
+
+.hex-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 10px var(--neon-purple));
+}
+
+@keyframes hexRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.admin-btn {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    color: var(--text-primary);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-glow);
+}
+
+.admin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.7);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobile-menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+.hero-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+    animation: particleFloat 20s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-20px) translateX(20px); }
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.title-line {
+    display: block;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue), var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    color: var(--text-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.7);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--neon-purple);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+.btn-secondary:hover {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--neon-blue);
+}
+
+.btn-outline:hover {
+    background: rgba(59, 130, 246, 0.1);
+    transform: translateY(-2px);
+}
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+.scroll-arrow {
+    width: 30px;
+    height: 30px;
+    border-right: 3px solid var(--neon-purple);
+    border-bottom: 3px solid var(--neon-purple);
+    transform: rotate(45deg);
+}
+
+/* Section Styles */
+section {
+    padding: 5rem 0;
+    position: relative;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Services Section */
+.services {
+    background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.05));
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.service-card {
+    background: rgba(139, 92, 246, 0.05);
+    border: 1px solid var(--border-glow);
+    border-radius: 15px;
+    padding: 2.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--neon-purple);
+    box-shadow: var(--shadow-glow);
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    filter: drop-shadow(0 0 10px var(--neon-purple));
+}
+
+.service-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.service-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.service-description {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* Bot Development Section */
+.bot-development {
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.05), transparent);
+}
+
+.bot-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.bot-description {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.bot-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.bot-feature {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.feature-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.bot-feature h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.bot-feature p {
+    color: var(--text-secondary);
+}
+
+.bot-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bot-hexagon {
+    width: 300px;
+    height: 300px;
+    position: relative;
+    animation: hexFloat 6s ease-in-out infinite;
+}
+
+@keyframes hexFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.hex-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--neon-purple);
+    box-shadow: var(--shadow-glow);
+}
+
+.hex-content {
+    font-size: 5rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Advertising Section */
+.advertising {
+    background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.05));
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.package-card {
+    background: rgba(11, 15, 26, 0.8);
+    border: 2px solid var(--border-glow);
+    border-radius: 15px;
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.package-card.featured {
+    border-color: var(--neon-purple);
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.05);
+}
+
+.package-badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    color: var(--text-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.package-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-glow);
+}
+
+.package-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.package-price {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.package-features {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.package-features li {
+    padding: 0.75rem 0;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.package-features li:last-child {
+    border-bottom: none;
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-glow);
+}
+
+.package-card.featured:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+/* References Section */
+.references {
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.05), transparent);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.portfolio-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 4/3;
+    border: 1px solid var(--border-glow);
+    transition: all 0.3s ease;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-glow);
+}
+
+.portfolio-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.portfolio-placeholder {
+    width: 100%;
+    height: 100%;
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.portfolio-placeholder svg {
+    width: 100%;
+    height: 100%;
+}
+
+.portfolio-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(11, 15, 26, 0.95), transparent);
+    padding: 2rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    transform: translateY(0);
+}
+
+.portfolio-overlay h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.portfolio-overlay p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.portfolio-view-btn {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    color: var(--text-primary);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.portfolio-view-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+/* Contact Section */
+.contact {
+    background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.05));
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+}
+
+.contact-form-wrapper {
+    background: rgba(139, 92, 246, 0.05);
+    border: 1px solid var(--border-glow);
+    border-radius: 15px;
+    padding: 2.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(11, 15, 26, 0.8);
+    border: 1px solid var(--border-glow);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.info-card {
+    background: rgba(139, 92, 246, 0.05);
+    border: 1px solid var(--border-glow);
+    border-radius: 15px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+}
+
+.info-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.info-card p {
+    color: var(--text-secondary);
+}
+
+.map-container {
+    margin-top: 1rem;
+}
+
+.map-placeholder {
+    background: rgba(139, 92, 246, 0.05);
+    border: 1px solid var(--border-glow);
+    border-radius: 15px;
+    padding: 1rem;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.map-placeholder iframe {
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+/* Footer */
+.footer {
+    background: var(--bg-darker);
+    border-top: 1px solid var(--border-glow);
+    padding: 4rem 0 2rem;
+    margin-top: 5rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+}
+
+.footer-description {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.footer-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--neon-purple);
+    padding-left: 5px;
+}
+
+.footer-contact {
+    list-style: none;
+    color: var(--text-secondary);
+}
+
+.footer-contact li {
+    margin-bottom: 0.75rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid var(--border-glow);
+    border-radius: 8px;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.social-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.social-icon:hover {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: var(--neon-purple);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-glow);
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.footer-legal a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: var(--neon-purple);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-dark);
+    border: 2px solid var(--neon-purple);
+    border-radius: 15px;
+    padding: 3rem;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--shadow-glow);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 2rem;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: rgba(139, 92, 246, 0.2);
+    transform: rotate(90deg);
+}
+
+.modal-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.dashboard-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.stat-card {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid var(--border-glow);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.message-item {
+    background: rgba(139, 92, 246, 0.05);
+    border: 1px solid var(--border-glow);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.message-item strong {
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.message-item p {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.message-date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.portfolio-management {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Lightbox */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    padding: 2rem;
+}
+
+.lightbox-overlay.active {
+    display: flex;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 3rem;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(139, 92, 246, 0.2);
+    transform: rotate(90deg);
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+    text-align: center;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 15px;
+    box-shadow: var(--shadow-glow);
+}
+
+.lightbox-info {
+    margin-top: 2rem;
+    color: var(--text-primary);
+}
+
+.lightbox-info h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.lightbox-info p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        background: rgba(11, 15, 26, 0.95);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 2rem;
+        transition: left 0.3s ease;
+        border-bottom: 1px solid var(--border-glow);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .hero-cta {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .bot-content {
+        grid-template-columns: 1fr;
+    }
+
+    .bot-hexagon {
+        width: 200px;
+        height: 200px;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .package-card.featured {
+        transform: scale(1);
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .modal-content {
+        padding: 2rem 1.5rem;
+    }
+}
+
+/* Team Section */
+.team {
+    padding: 80px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+}
+
+.team-card {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(18px);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129, 140, 248, 0.7);
+    box-shadow: 0 28px 80px rgba(59, 130, 246, 0.4);
+}
+
+.team-info {
+    flex: 1;
+}
+
+.team-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #F9FAFB;
+    margin-bottom: 4px;
+}
+
+.team-role {
+    font-size: 0.95rem;
+    color: #A5B4FC;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.team-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: #E5E7EB;
+    background: rgba(30, 64, 175, 0.5);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+}
+
+.team-bio {
+    font-size: 0.9rem;
+    color: #9CA3AF;
+    line-height: 1.5;
+}
+
+/* Mobil uyum */
+@media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .team-card {
+        padding: 18px;
+    }
+    
+    .team-avatar {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+.team-avatar {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: radial-gradient(circle at 0% 0%, #8B5CF6, #3B82F6);
+    box-shadow: 0 0 25px rgba(129, 140, 248, 0.8);
+}
+
+.team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* KVKK & Gizlilik Modal */
+.legal-modal-overlay {
+    position: fixed;
+    inset: 0;
+    padding: 20px;
+    display: none;              /* varsayılan kapalı */
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 9999;
+}
+
+.legal-modal-overlay.active {
+    display: flex;              /* JS bunu ekleyince görünür olacak */
+}
+
+.legal-modal {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    max-height: 80vh;
+    background: rgba(15, 23, 42, 0.97); /* koyu cam efekti */
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 18px;
+    padding: 24px 28px;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    overflow-y: auto;
+    color: #e5e7eb;
+}
+
+.legal-modal h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.legal-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #cbd5f5;
+    margin-bottom: 10px;
+}
+
+.legal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(15, 23, 42, 0.9);
+    color: #e5e7eb;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5);
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.legal-close:hover {
+    background: rgba(30, 64, 175, 0.95);
+    box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.9);
+    transform: translateY(-1px);
+}
+
+.legal-close:active {
+    transform: translateY(0);
+}
+
+.legal-link {
+    cursor: pointer;
+    color: #a5b4fc;
+}
+
+.legal-link:hover {
+    text-decoration: underline;
+}
+
+/* Mobilde modal */
+@media (max-width: 640px) {
+    .legal-modal {
+        padding: 18px 16px;
+        max-height: 85vh;
+    }
+
+    .legal-modal h2 {
+        font-size: 1.1rem;
+    }
+
+    .legal-content p {
+        font-size: 0.9rem;
+    }
+}
+</style>
+<body>
+    <!-- Starfield Background -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="hexagon-logo">
+                        <svg viewBox="0 0 100 100" class="hex-svg">
+                            <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="url(#gradient)" stroke-width="2"/>
+                            <text x="50" y="60" text-anchor="middle" fill="url(#gradient)" font-size="30" font-weight="bold">P</text>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Porsoft</span>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#ana-sayfa" class="nav-link">Ana Sayfa</a>
+                    <a href="#hizmetler" class="nav-link">Hizmetler</a>
+                    <a href="#referanslar" class="nav-link">Referanslar</a>
+                    <a href="#bot-gelistirme" class="nav-link">Bot Geliştirme</a>
+                    <a href="#reklam-yonetimi" class="nav-link">Reklam Yönetimi</a>
+                    <a href="#ekip" class="nav-link">Ekip</a>
+                    <a href="#iletisim" class="nav-link">İletişim</a>
+                </nav>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="ana-sayfa" class="hero">
+        <div class="hero-particles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Porsoft</span>
+                    <span class="title-line">— Eskişehir'in Geleceğini Kodluyoruz</span>
+                </h1>
+                <p class="hero-subtitle">Web sitesi, bot geliştirme ve reklam yönetimi çözümleri.</p>
+                <div class="hero-cta">
+                    <a href="#iletisim" class="btn btn-primary">Teklif Al</a>
+                    <a href="#hizmetler" class="btn btn-secondary">Hizmetleri İncele</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="hizmetler" class="services">
+        <div class="container">
+            <h2 class="section-title">Hizmetlerimiz</h2>
+            <p class="section-subtitle">Profesyonel yazılım çözümleri ile işinizi dijital dünyaya taşıyoruz</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="20" y="20" width="60" height="60" fill="none" stroke="url(#iconGrad1)" stroke-width="3" rx="5"/>
+                            <circle cx="35" cy="35" r="3" fill="url(#iconGrad1)"/>
+                            <line x1="50" y1="35" x2="70" y2="35" stroke="url(#iconGrad1)" stroke-width="2"/>
+                            <line x1="50" y1="50" x2="70" y2="50" stroke="url(#iconGrad1)" stroke-width="2"/>
+                            <line x1="50" y1="65" x2="70" y2="65" stroke="url(#iconGrad1)" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="iconGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#8B5CF6"/>
+                                    <stop offset="100%" style="stop-color:#3B82F6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Web & Uygulama Geliştirme</h3>
+                    <p class="service-description">Responsive, SEO, yüksek performanslı çözümler</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="30" fill="none" stroke="url(#iconGrad2)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="15" fill="url(#iconGrad2)"/>
+                            <path d="M 50 20 L 50 35 M 50 65 L 50 80 M 20 50 L 35 50 M 65 50 L 80 50" stroke="url(#iconGrad2)" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="iconGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#8B5CF6"/>
+                                    <stop offset="100%" style="stop-color:#3B82F6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Bot Geliştirme</h3>
+                    <p class="service-description">Chatbot, web botu, otomasyon sistemleri</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="25" y="30" width="50" height="40" fill="none" stroke="url(#iconGrad3)" stroke-width="3" rx="3"/>
+                            <line x1="35" y1="45" x2="65" y2="45" stroke="url(#iconGrad3)" stroke-width="2"/>
+                            <line x1="35" y1="55" x2="55" y2="55" stroke="url(#iconGrad3)" stroke-width="2"/>
+                            <polygon points="50,20 60,30 40,30" fill="url(#iconGrad3)"/>
+                            <defs>
+                                <linearGradient id="iconGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#8B5CF6"/>
+                                    <stop offset="100%" style="stop-color:#3B82F6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Reklam Yönetimi</h3>
+                    <p class="service-description">Google Ads, sosyal medya reklamcılığı, optimizasyon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bot Development Section -->
+    <section id="bot-gelistirme" class="bot-development">
+        <div class="container">
+            <div class="bot-content">
+                <div class="bot-text">
+                    <h2 class="section-title">Bot Geliştirme</h2>
+                    <p class="bot-description">
+                        Modern işletmeler için akıllı bot çözümleri geliştiriyoruz. Chatbot'larımız müşteri hizmetlerinizi 7/24 destekler, 
+                        web botlarımız iş süreçlerinizi otomatikleştirir ve entegrasyon sistemlerimiz farklı platformları bir araya getirir.
+                    </p>
+                    <div class="bot-features">
+                        <div class="bot-feature">
+                            <div class="feature-icon">💬</div>
+                            <div>
+                                <h4>Chatbot Geliştirme</h4>
+                                <p>AI destekli, doğal dil işleme özellikli chatbot çözümleri</p>
+                            </div>
+                        </div>
+                        <div class="bot-feature">
+                            <div class="feature-icon">🤖</div>
+                            <div>
+                                <h4>Web Botları</h4>
+                                <p>Web siteleriniz için otomatik işlem ve veri toplama botları</p>
+                            </div>
+                        </div>
+                        <div class="bot-feature">
+                            <div class="feature-icon">🔗</div>
+                            <div>
+                                <h4>Entegrasyonlar</h4>
+                                <p>WhatsApp, Telegram, Discord ve diğer platform entegrasyonları</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#iletisim" class="btn btn-primary">Bot Projenizi Başlatın</a>
+                </div>
+                <div class="bot-visual">
+                    <div class="bot-hexagon">
+                        <div class="hex-inner">
+                            <div class="hex-content">🤖</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advertising Section -->
+    <section id="reklam-yonetimi" class="advertising">
+        <div class="container">
+            <h2 class="section-title">Reklam Yönetimi Paketleri</h2>
+            <p class="section-subtitle">İşletmenizin büyümesi için özel olarak tasarlanmış reklam paketleri</p>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 class="package-name">Başlangıç Paketi</h3>
+                        <div class="package-price">
+                            <span class="price-amount">Özel Fiyat</span>
+                        </div>
+                    </div>
+                    <ul class="package-features">
+                        <li>✓ Google Ads Kurulumu</li>
+                        <li>✓ Temel Anahtar Kelime Araştırması</li>
+                        <li>✓ Aylık Raporlama</li>
+                        <li>✓ 1 Kampanya Yönetimi</li>
+                    </ul>
+                    <a href="#iletisim" class="btn btn-outline">Teklif Al</a>
+                </div>
+                <div class="package-card featured">
+                    <div class="package-badge">Popüler</div>
+                    <div class="package-header">
+                        <h3 class="package-name">Büyüme Paketi</h3>
+                        <div class="package-price">
+                            <span class="price-amount">Özel Fiyat</span>
+                        </div>
+                    </div>
+                    <ul class="package-features">
+                        <li>✓ Google Ads + Meta Ads</li>
+                        <li>✓ Gelişmiş Anahtar Kelime Stratejisi</li>
+                        <li>✓ Haftalık Raporlama</li>
+                        <li>✓ 3 Kampanya Yönetimi</li>
+                        <li>✓ A/B Test Optimizasyonu</li>
+                    </ul>
+                    <a href="#iletisim" class="btn btn-primary">Teklif Al</a>
+                </div>
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 class="package-name">Kurumsal Paket</h3>
+                        <div class="package-price">
+                            <span class="price-amount">Özel Fiyat</span>
+                        </div>
+                    </div>
+                    <ul class="package-features">
+                        <li>✓ Tüm Platform Yönetimi</li>
+                        <li>✓ Özel Strateji Geliştirme</li>
+                        <li>✓ Günlük Raporlama</li>
+                        <li>✓ Sınırsız Kampanya</li>
+                        <li>✓ Özel Danışmanlık</li>
+                        <li>✓ 7/24 Destek</li>
+                    </ul>
+                    <a href="#iletisim" class="btn btn-outline">Teklif Al</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section id="referanslar" class="references">
+        <div class="container">
+            <h2 class="section-title">Referanslarımız</h2>
+            <p class="section-subtitle">Başarılı projelerimizden örnekler</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-image="1">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <svg viewBox="0 0 200 200">
+                                <rect width="200" height="200" fill="rgba(139, 92, 246, 0.1)"/>
+                                <text x="100" y="100" text-anchor="middle" fill="#8B5CF6" font-size="40">Proje 1</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>E-Ticaret Platformu</h3>
+                        <p>Modern ve kullanıcı dostu e-ticaret çözümü</p>
+                        <button class="portfolio-view-btn">Detayları Gör</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="2">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <svg viewBox="0 0 200 200">
+                                <rect width="200" height="200" fill="rgba(59, 130, 246, 0.1)"/>
+                                <text x="100" y="100" text-anchor="middle" fill="#3B82F6" font-size="40">Proje 2</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Kurumsal Web Sitesi</h3>
+                        <p>Profesyonel kurumsal kimlik ve web tasarımı</p>
+                        <button class="portfolio-view-btn">Detayları Gör</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="3">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <svg viewBox="0 0 200 200">
+                                <rect width="200" height="200" fill="rgba(139, 92, 246, 0.1)"/>
+                                <text x="100" y="100" text-anchor="middle" fill="#8B5CF6" font-size="40">Proje 3</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Chatbot Sistemi</h3>
+                        <p>AI destekli müşteri hizmetleri chatbot'u</p>
+                        <button class="portfolio-view-btn">Detayları Gör</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="4">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <svg viewBox="0 0 200 200">
+                                <rect width="200" height="200" fill="rgba(59, 130, 246, 0.1)"/>
+                                <text x="100" y="100" text-anchor="middle" fill="#3B82F6" font-size="40">Proje 4</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Mobil Uygulama</h3>
+                        <p>iOS ve Android için native mobil uygulama</p>
+                        <button class="portfolio-view-btn">Detayları Gör</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="5">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <svg viewBox="0 0 200 200">
+                                <rect width="200" height="200" fill="rgba(139, 92, 246, 0.1)"/>
+                                <text x="100" y="100" text-anchor="middle" fill="#8B5CF6" font-size="40">Proje 5</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Reklam Kampanyası</h3>
+                        <p>Google Ads ve Meta Ads optimizasyonu</p>
+                        <button class="portfolio-view-btn">Detayları Gör</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-image="6">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <svg viewBox="0 0 200 200">
+                                <rect width="200" height="200" fill="rgba(59, 130, 246, 0.1)"/>
+                                <text x="100" y="100" text-anchor="middle" fill="#3B82F6" font-size="40">Proje 6</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Otomasyon Sistemi</h3>
+                        <p>İş süreçleri için otomatik bot çözümü</p>
+                        <button class="portfolio-view-btn">Detayları Gör</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="ekip" class="team">
+        <div class="container">
+            <h2 class="section-title">Ekibimiz</h2>
+            <p class="section-subtitle">Porsoft'un arkasındaki çekirdek ekip</p>
+            <div class="team-grid">
+                <!-- KrtllDev -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://i.imgur.com/VHul9UC.png" alt="KrtllDev">
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">KrtllDev</h3>
+                        <p class="team-role">Kurucu & Baş Geliştirici</p>
+                        <p class="team-tag">U.Ö</p>
+                        <p class="team-bio">
+                            Altyapı, performans ve ölçeklenebilir sistemler üzerine odaklanan, projelerin teknik mimarisini üstlenen ana geliştirici.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kytrialol -->
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://i.imgur.com/IbS4gtB.png" alt="Kytrialol">
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Kytrialol</h3>
+                        <p class="team-role">Co-Kurucu & Yardımcı Geliştirici</p>
+                        <p class="team-tag">H.M</p>
+                        <p class="team-bio">
+                            Arayüz, kullanıcı deneyimi ve proje fikirlerinde aktif rol alan; bot ve web projelerinde geliştirmeye destek olan geliştirici.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="iletisim" class="contact">
+        <div class="container">
+            <h2 class="section-title">İletişim</h2>
+            <p class="section-subtitle">Projeleriniz için bizimle iletişime geçin</p>
+            <div class="contact-content">
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Ad Soyad</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <!-- Telefon input FORM’dan kaldırıldı -->
+                        <div class="form-group">
+                            <label for="message">Mesajınız</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Gönder</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <h3>Adres</h3>
+                        <p>Eskişehir, Türkiye</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📧</div>
+                        <h3>E-posta</h3>
+                        <p>porsoft.tr@gmail.com</p>
+                    </div>
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <p>Google Maps entegrasyonu buraya eklenecek</p>
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3047.5!2d30.5!3d39.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQyJzAwLjAiTiAzMMKwMzAnMDAuMCJF!5e0!3m2!1str!2str!4v1234567890" 
+                                width="100%" 
+                                height="300" 
+                                style="border:0; border-radius: 10px;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KVKK / Gizlilik Modal -->
+    <div class="legal-modal-overlay" id="legalModal">
+        <div class="legal-modal">
+            <button class="legal-close" id="legalClose">&times;</button>
+            <h2 id="legalTitle"></h2>
+            <div id="legalContent" class="legal-content"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-overlay" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="">
+            <div class="lightbox-info">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="hexagon-logo small">
+                            <svg viewBox="0 0 100 100" class="hex-svg">
+                                <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="url(#footerGrad)" stroke-width="2"/>
+                                <text x="50" y="60" text-anchor="middle" fill="url(#footerGrad)" font-size="30" font-weight="bold">H</text>
+                                <defs>
+                                    <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Porsoft</span>
+                    </div>
+                    <p class="footer-description">Eskişehir'in geleceğini kodluyoruz. Profesyonel yazılım çözümleri ile yanınızdayız.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Hızlı Linkler</h4>
+                    <ul class="footer-links">
+                        <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+                        <li><a href="#hizmetler">Hizmetler</a></li>
+                        <li><a href="#referanslar">Referanslar</a></li>
+                        <li><a href="#bot-gelistirme">Bot Geliştirme</a></li>
+                        <li><a href="#reklam-yonetimi">Reklam Yönetimi</a></li>
+                        <li><a href="#ekip">Ekip</a></li>
+                        <li><a href="#iletisim">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">İletişim</h4>
+                    <ul class="footer-contact">
+                        <li>📍 Eskişehir, Türkiye</li>
+                        <li>📧 porsoft.tr@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Sosyal Medya</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/porsoft" class="social-icon" aria-label="instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Porsoft. Tüm hakları saklıdır.</p>
+                <div class="footer-legal">
+                    <a href="#kvkk" class="legal-link" data-legal="kvkk">KVKK</a>
+                    <span>|</span>
+                    <a href="#gizlilik" class="legal-link" data-legal="gizlilik">Gizlilik Politikası</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const stars = [];
+const numStars = 200;
+
+class Star {
+    constructor() {
+        this.reset();
+    }
+
+    reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.z = Math.random() * 1000 + 1;
+        this.size = Math.random() * 2;
+        this.speed = Math.random() * 0.5 + 0.1;
+    }
+
+    update() {
+        this.z -= this.speed;
+        if (this.z <= 0) {
+            this.reset();
+            this.z = 1000;
+        }
+    }
+
+    draw() {
+        const scale = 1000 / this.z;
+        const x = (this.x - canvas.width / 2) * scale + canvas.width / 2;
+        const y = (this.y - canvas.height / 2) * scale + canvas.height / 2;
+        const size = this.size * scale;
+        const opacity = 1 - this.z / 1000;
+
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(139, 92, 246, ${opacity})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = 'rgba(139, 92, 246, 0.8)';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+}
+
+for (let i = 0; i < numStars; i++) {
+    stars.push(new Star());
+}
+
+function animateStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(star => {
+        star.update();
+        star.draw();
+    });
+    requestAnimationFrame(animateStars);
+}
+
+animateStars();
+
+// Mobile Menu Toggle
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const navMenu = document.getElementById('navMenu');
+
+if (mobileMenuToggle && navMenu) {
+    mobileMenuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        mobileMenuToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            mobileMenuToggle.classList.remove('active');
+        });
+    });
+}
+
+// KVKK & Gizlilik modal textleri (demo)
+const legalTexts = {
+    kvkk: {
+        title: 'KVKK Aydınlatma Metni (Demo)',
+        html: `
+            <p>
+                Bu web sitesi demo amaçlı hazırlanmış olup, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”)
+                kapsamında gerçek bir ticari faaliyet yürütmemektedir. Gerçek yayın ortamında, veri sorumlusu
+                bilgileri burada yer alacaktır.
+            </p>
+            <p>
+                İletişim formu üzerinden paylaşmanız halinde ad-soyad, e-posta adresi ve mesaj içeriği gibi kişisel
+                verileriniz işlenebilmektedir. Demo sürümde veriler yalnızca örnek amaçlı gösterilmektedir.
+            </p>
+            <p>
+                Kişisel verileriniz, sizinle iletişime geçilmesi ve örnek hizmet talebi akışının simüle edilmesi amacıyla
+                işlenmektedir. Demo ortamında bu veriler ticari amaçla kullanılmaz.
+            </p>
+            <p>
+                Demo senaryosunda veriler kalıcı olarak tutulmaması esas alınır. Gerçek sistemde, ilgili mevzuatta
+                öngörülen süreler boyunca saklama yapılır ve süresi dolan veriler silinir veya anonim hale getirilir.
+            </p>
+            <p>
+                KVKK’nın 11. maddesi uyarınca; kişisel verilerinize ilişkin bilgi talep etme, düzeltilmesini veya
+                silinmesini isteme, işlenme amaçlarını öğrenme gibi haklara sahipsiniz. Gerçek sistemde bu haklarınızı
+                kullanabileceğiniz başvuru kanalları ayrıca belirtilecektir.
+            </p>
+        `
+    },
+    gizlilik: {
+        title: 'Gizlilik Politikası (Demo)',
+        html: `
+            <p>
+                Bu site, Porsoft’un kurumsal yapısını ve hizmetlerini tanıtmak amacıyla demo olarak oluşturulmuştur.
+                Gerçek ortamda, ziyaretçilerden toplanan verilerin güvenliği ve gizliliği temel öncelik olacaktır.
+            </p>
+            <p>
+                İletişim formu aracılığıyla yalnızca ad-soyad, e-posta adresi ve ilettiğiniz mesaj içeriği alınmaktadır.
+                Demo yapıda bu bilgiler gerçek hizmet sunumu için kullanılmamaktadır.
+            </p>
+            <p>
+                Demo sürümde kullanıcıyı takip eden kapsamlı çerez mekanizmaları zorunlu değildir. Gerçek yayında;
+                performans, analiz ve güvenlik amacıyla çerezler kullanılabilir ve bu durumda detaylı çerez politikası
+                ayrıca sunulur.
+            </p>
+            <p>
+                Harita altyapısı gibi gömülü içerikler (örneğin Google Maps) üçüncü taraf hizmetlerinden alınabilir.
+                Bu hizmetler, kendi gizlilik politikalarına tabidir.
+            </p>
+            <p>
+                Gerçek üretim ortamında, iletilen verilerin korunması için SSL sertifikası, güçlü parola politikaları
+                ve erişim kontrolü gibi teknik ve idari tedbirler uygulanacaktır. Bu metin yalnızca demo amaçlıdır;
+                yayına alınmadan önce hukuki olarak nihai metin hazırlanmalıdır.
+            </p>
+        `
+    }
+};
+
+// Legal modal
+const legalModal = document.getElementById('legalModal');
+const legalTitle = document.getElementById('legalTitle');
+const legalContent = document.getElementById('legalContent');
+const legalClose = document.getElementById('legalClose');
+const legalLinks = document.querySelectorAll('.legal-link');
+
+function openLegalModal(type) {
+    if (!legalModal || !legalTitle || !legalContent) return;
+
+    const data = legalTexts[type] || legalTexts.kvkk;
+    legalTitle.textContent = data.title;
+    legalContent.innerHTML = data.html;
+
+    legalModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLegalModal() {
+    if (!legalModal) return;
+    legalModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+legalLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const type = link.dataset.legal || 'kvkk';
+        openLegalModal(type);
+    });
+});
+
+if (legalClose) {
+    legalClose.addEventListener('click', closeLegalModal);
+}
+
+if (legalModal) {
+    legalModal.addEventListener('click', (e) => {
+        if (e.target === legalModal) {
+            closeLegalModal();
+        }
+    });
+}
+
+// Smooth Scroll (KVKK/Gizlilik hariç)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+
+        // KVKK / Gizlilik linkleri modal açıyor, scroll yok
+        if (href === '#kvkk' || href === '#gizlilik') {
+            // Modal olayı zaten legalLinks üstünde handle ediliyor
+            return;
+        }
+
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+            const headerOffset = 80;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// Parallax Effect + Header background
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const heroParticles = document.querySelector('.hero-particles');
+    const header = document.querySelector('.header');
+
+    if (heroParticles) {
+        heroParticles.style.transform = `translateY(${scrolled * 0.5}px)`;
+    }
+
+    if (header) {
+        if (scrolled > 100) {
+            header.style.background = 'rgba(11, 15, 26, 0.95)';
+            header.style.boxShadow = '0 2px 20px rgba(139, 92, 246, 0.2)';
+        } else {
+            header.style.background = 'rgba(11, 15, 26, 0.8)';
+            header.style.boxShadow = 'none';
+        }
+    }
+});
+
+// Contact Form (demo)
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const formData = {
+            name: document.getElementById('name')?.value || '',
+            email: document.getElementById('email')?.value || '',
+            message: document.getElementById('message')?.value || ''
+        };
+
+        console.log('Demo form gönderildi:', formData);
+        alert('İletişim için lütfen instagram hesabımıza yazınız. @porsoft');
+        contactForm.reset();
+    });
+}
+
+// Portfolio Lightbox
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+const lightbox = document.getElementById('lightbox');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxDescription = document.getElementById('lightboxDescription');
+
+const portfolioData = {
+    1: {
+        title: 'E-Ticaret Platformu',
+        description: 'Modern ve kullanıcı dostu e-ticaret çözümü. Responsive tasarım, güvenli ödeme entegrasyonları ve gelişmiş yönetim paneli ile donatılmış profesyonel bir platform.'
+    },
+    2: {
+        title: 'Kurumsal Web Sitesi',
+        description: 'Profesyonel kurumsal kimlik ve web tasarımı. SEO optimizasyonu, hızlı yükleme süreleri ve modern tasarım prensipleri ile işletmenizin dijital varlığını güçlendirin.'
+    },
+    3: {
+        title: 'Chatbot Sistemi',
+        description: 'AI destekli müşteri hizmetleri chatbot\'u. 7/24 müşteri desteği, doğal dil işleme ve çoklu platform entegrasyonu ile müşteri deneyimini iyileştirin.'
+    },
+    4: {
+        title: 'Mobil Uygulama',
+        description: 'iOS ve Android için native mobil uygulama. Yüksek performans, modern UI/UX tasarımı ve platform özelinde optimize edilmiş kullanıcı deneyimi.'
+    },
+    5: {
+        title: 'Reklam Kampanyası',
+        description: 'Google Ads ve Meta Ads optimizasyonu. Hedef kitle analizi, anahtar kelime stratejisi ve ROI odaklı reklam yönetimi ile işletmenizin büyümesini hızlandırın.'
+    },
+    6: {
+        title: 'Otomasyon Sistemi',
+        description: 'İş süreçleri için otomatik bot çözümü. Tekrarlayan görevleri otomatikleştirin, verimliliği artırın ve iş süreçlerinizi optimize edin.'
+    }
+};
+
+if (portfolioItems && lightbox && lightboxClose) {
+    portfolioItems.forEach(item => {
+        const viewBtn = item.querySelector('.portfolio-view-btn');
+        if (viewBtn) {
+            viewBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const imageNum = item.getAttribute('data-image');
+                const data = portfolioData[imageNum];
+
+                if (data) {
+                    lightboxTitle.textContent = data.title;
+                    lightboxDescription.textContent = data.description;
+                    // Gerçek projede buraya görsel yolu verirsin
+                    lightboxImage.src = '';
+                    lightboxImage.alt = data.title;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        }
+    });
+
+    lightboxClose.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+}
+
+// Intersection Observer for animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.service-card, .package-card, .portfolio-item, .bot-feature, .team-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+});
+
+// ESC ile modalları kapatma
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        if (lightbox && lightbox.classList.contains('active')) {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        if (legalModal && legalModal.classList.contains('active')) {
+            closeLegalModal();
+        }
+    }
+});
+
+// Sayfa yüklenince fade-in
+window.addEventListener('load', () => {
+    document.body.style.opacity = '0';
+    setTimeout(() => {
+        document.body.style.transition = 'opacity 0.5s ease';
+        document.body.style.opacity = '1';
+    }, 100);
+});
+    </script>
+</body>
+</html>
